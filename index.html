@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fa-solid fa-user-graduate"></i> Student Management System</h1>
+      <p class="subtitle">Manage student records with ease and precision</p>
+    </header>
+
+    <!-- Stat Dashboard -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-title">Total Students</span>
+        <span id="total-students-count" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <!-- Form Section -->
+      <section class="card form-section">
+        <h2 id="form-title"><i class="fa-solid fa-user-plus"></i> Add New Student</h2>
+        
+        <form id="student-form" novalidate>
+          <!-- Hidden field to handle Edit State -->
+          <input type="hidden" id="edit-original-roll">
+
+          <div class="form-group">
+            <label for="student-name">Student Name <span class="required">*</span></label>
+            <input type="text" id="student-name" placeholder="e.g. Azka Niaz" required>
+            <small class="error-msg" id="name-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="roll-number">Roll Number <span class="required">*</span></label>
+            <input type="text" id="roll-number" placeholder="e.g. 18" required>
+            <small class="error-msg" id="roll-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="student-class">Class <span class="required">*</span></label>
+            <input type="text" id="student-class" placeholder="e.g. 3rd year" required>
+            <small class="error-msg" id="class-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="student-age">Age <span class="required">*</span></label>
+            <input type="number" id="student-age" placeholder="Must be greater than 5" min="6" required>
+            <small class="error-msg" id="age-error"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              <i class="fa-solid fa-check"></i> Save Student
+            </button>
+            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">
+              <i class="fa-solid fa-xmark"></i> Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Records Section -->
+      <section class="card list-section">
+        <div class="list-header">
+          <h2><i class="fa-solid fa-list-check"></i> Student Directory</h2>
+          
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search student by name...">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="student-table">
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Age</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+          <div id="no-data" class="no-data hidden">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>No student records found.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
